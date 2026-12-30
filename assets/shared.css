@@ -85,7 +85,11 @@ body {
   transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1);
   transition-delay: .05s;
 }
-.card:hover .peek { opacity: 1; transform: translateY(0); }
+.card:hover .peek,
+#products .card:focus-visible .peek { opacity: 1; transform: translateY(0); }
+@media (hover: none) {
+  #products .card .peek { opacity: 1; transform: none; }
+}
 .card .baseline { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
 .card:hover .baseline { transform: translateY(-6px); opacity: .6; }
 
